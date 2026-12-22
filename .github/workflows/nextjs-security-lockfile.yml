@@ -21,7 +21,7 @@ jobs:
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund
           test "$(node -p "require('next/package.json').version")" = "16.5.3"
-          test "$(node -p "require('eslint-config-next/package.json').version")" = "16.5.3"
+          test "$(node -p "JSON.parse(require('node:fs').readFileSync('node_modules/eslint-config-next/package.json','utf8')).version")" = "16.5.3"
       - name: Print verified lockfile patch
         run: |
           echo 'BEGIN_LOCKFILE_PATCH'
