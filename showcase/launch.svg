@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="45" viewBox="0 0 230 45">
+  <title>rafaelprado.dev</title>
+  <path fill="#111" d="M0 0h230v45H0z"/>
+  <path fill="#fff" d="M2 2h225v40H2z"/>
+  <path fill="#808080" d="M4 4h223v38H4z"/>
+  <path fill="#f3efdc" d="M4 4h221v36H4z"/>
+  <path fill="#000080" d="M18 13v18l15-9z"/>
+  <text x="44" y="28" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#111">rafaelprado.dev</text>
+</svg>

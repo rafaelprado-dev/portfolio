@@ -1,77 +1,57 @@
-# RafaelOS Portfolio
+<p align="right"><b>English</b> / <a href="README.pt-BR.md" lang="pt-BR">Português</a></p>
 
-Portfólio profissional, construído como uma experiência web interativa inspirada em sistemas operacionais retrô. O projeto apresenta perfil, projetos, habilidades, experiência e canais profissionais em uma interface desktop simulada.
+# RafaelOS
 
-## Visão Geral
+My portfolio boots up. On a computer, you can drag windows around and open my projects from a command prompt. On a phone, the same URL opens **RafaDroid**, with an app for each section and a game of Snake.
 
-O RafaelOS foi pensado para funcionar como portfólio e demonstração técnica ao mesmo tempo. A aplicação combina rotas estáticas em Next.js, componentes de interface reutilizáveis, SEO técnico, dados estruturados, manifesto PWA e assets locais cuidadosamente organizados.
+<p>
+  <a href="https://rafaelprado.dev/"><img src="showcase/launch.svg" width="230" alt="Live demo at rafaelprado.dev"></a>
+</p>
 
-## Stack
+<p>
+  <a href="https://rafaelprado.dev/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="showcase/rafaelos.jpg">
+    <img width="77%" src="showcase/tour.gif" alt="RafaelOS desktop, terminal and project explorer">
+  </picture></a>
+  <a href="showcase/rafadroid.jpg"><img width="20.8%" src="showcase/rafadroid.jpg" alt="RafaDroid home screen"></a>
+</p>
 
-- Next.js
-- React
-- TypeScript
-- Vercel Analytics
-- Vercel Speed Insights
-- ESLint
+## Try this first
 
-## Funcionalidades
+Open [rafaelprado.dev](https://rafaelprado.dev/) on a computer. Pick **Pular abertura** to skip the boot sequence. Drag **Sobre.app** out of the way, open **cmd.exe** and type `projects`. It brings up the same window as the **Projetos** button.
 
-- Desktop interativo com janelas, atalhos, barra de tarefas e boot screen.
-- Seções profissionais para projetos, experiência, habilidades e contato.
-- Metadados de SEO, sitemap, robots, Open Graph, Twitter image e JSON-LD.
-- Assets locais com registro de créditos e permissões.
-- Build estático otimizado para deploy na Vercel.
+Two more commands worth trying: `help` lists the shortcuts, and `café` tests my backup plan for running out of coffee. The interface is in Brazilian Portuguese.
 
-## Rodando Localmente
+On a phone, search for `RafaelOS` or tap **Cobrinha** to play Snake. If you just want to read, here are [my projects](https://rafaelprado.dev/projetos) and [work history](https://rafaelprado.dev/experiencia).
 
-O ambiente local usa Firebase Authentication e Cloud Firestore Emulator com o projeto isolado `demo-portfolio`. Nenhuma credencial Firebase de produção é necessária. O Java 21 ou superior precisa estar instalado para iniciar os emuladores.
+Want to come back for the other commands? Use **Star** to save the repo on GitHub.
 
-```bash
-npm install
+## How it fits together
+
+I built the site with Next.js, React and TypeScript. I wanted a phone to feel like a phone, so the two layouts share content, not windows.
+
+- [RafaelOS.tsx](src/components/os/RafaelOS.tsx) switches between the desktop and the mobile launcher.
+- [useWindowManager.ts](src/components/os/useWindowManager.ts) handles opening, focusing and minimizing windows. [useDraggablePosition.ts](src/components/os/useDraggablePosition.ts) remembers where you left them.
+- [CommandTerminal.tsx](src/components/os/CommandTerminal.tsx) maps a small set of commands to actions in the browser. It never runs a system shell.
+- [projects.ts](src/content/projects.ts) feeds both interfaces and the [plain projects page](src/app/projetos/page.tsx).
+
+## Run locally
+
+Use Node.js 22 and Java 21 or later. From the repository root:
+
+```sh
+npm ci
 npm run dev
 ```
 
-Acesse `http://localhost:3000`.
+Open [localhost:3000](http://localhost:3000). The dev script starts Next.js and the Firebase Authentication and Firestore emulators under `demo-portfolio`. No production credentials needed.
 
-Para executar os processos em terminais separados:
+To keep the emulator logs separate, run `npm run dev:emulators` in one terminal and `npm run dev:app` in another instead. Google Analytics stays off unless you set `NEXT_PUBLIC_GA_ID`.
 
-```bash
-npm run dev:emulators
-npm run dev:app
-```
+Stop the dev server before running `npm run validate`. It checks formatting, types, lint, tests and the production build. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
-## Scripts
+## License
 
-```bash
-npm run dev
-npm run dev:emulators
-npm run lint
-npm run build
-npm run start
-```
+© 2026 [Rafael Prado](https://github.com/rafaelprado-dev). All rights reserved.
 
-## Variáveis de Ambiente
-
-Google Analytics é opcional. Quando `NEXT_PUBLIC_GA_ID` não estiver definida, nenhum script do GA é carregado.
-
-```bash
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-```
-
-## Qualidade
-
-Antes de publicar uma alteração:
-
-```bash
-npm run lint
-npm run build
-```
-
-O repositório também inclui GitHub Actions para validar lint e build em pushes e pull requests.
-
-## Licença e Assets
-
-Este é um portfólio pessoal source-available, com todos os direitos reservados. O código, identidade visual, textos e estrutura do projeto não podem ser copiados, redistribuídos ou reutilizados sem autorização prévia.
-
-Consulte [LICENSE](LICENSE) e [ASSET_CREDITS_AND_PERMISSIONS.md](ASSET_CREDITS_AND_PERMISSIONS.md) para detalhes.
+This is my personal portfolio, available for review only. Reuse requires prior written permission. See the [license](LICENSE) and [third-party credits](ASSET_CREDITS_AND_PERMISSIONS.md).
