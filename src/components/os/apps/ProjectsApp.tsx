@@ -128,6 +128,17 @@ export function ProjectsApp({
             {selectedProject.status.map((status) => (
               <span key={status}>{status}</span>
             ))}
+            {selectedProject.links?.map((link) => (
+              <a
+                className="app-source-link"
+                href={link.href}
+                key={link.href}
+                rel="noreferrer noopener"
+                target="_blank"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
 
           <h3 id="project-details-title">{selectedProject.name}</h3>

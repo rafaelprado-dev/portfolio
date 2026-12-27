@@ -43,6 +43,11 @@ export default function ProjetosPage() {
             {project.status.map((status) => (
               <span key={status}>{status}</span>
             ))}
+            {project.links?.map((link) => (
+              <a href={link.href} key={link.href}>
+                {link.label}
+              </a>
+            ))}
           </div>
           <p>{project.description}</p>
           <h3>Tecnologias</h3>

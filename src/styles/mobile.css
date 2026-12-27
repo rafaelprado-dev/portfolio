@@ -206,6 +206,22 @@
   box-shadow: 0 0 1rem rgba(145, 255, 67, 0.55);
 }
 
+.rafadroid-boot-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rafadroid-boot-actions button {
+  min-height: 2.5rem;
+  border: 1px solid rgba(157, 255, 57, 0.45);
+  background: rgba(0, 0, 0, 0.55);
+  color: #c9ffc0;
+  font-size: 0.85rem;
+  box-shadow: none;
+}
+
 .rafadroid-boot-progress-label {
   color: #fff;
   font-family: ui-monospace, Consolas, monospace;
@@ -1460,6 +1476,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
   gap: 0.42rem;
+}
+
+.mobile-profile-app .mobile-app__actions a {
+  grid-column: 1 / -1;
 }
 
 .mobile-app__actions--stack {

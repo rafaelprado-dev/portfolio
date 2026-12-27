@@ -8,7 +8,10 @@ export const siteTitle =
 export const siteDescription =
   "Portfólio de Rafael Prado, Desenvolvedor Front-End em Uberlândia, MG, com projetos em React.js, Next.js, TypeScript, Firebase, Tailwind CSS, acessibilidade, performance e UX/UI.";
 
-export const siteName = "Rafael Prado Portfolio";
+export const siteName = "RafaelOS";
+export const shareTitle = "RafaelOS | Portfólio de Rafael Prado";
+export const shareDescription =
+  "Montei meu portfólio como um desktop retrô. Abra o cmd.exe e digite café. No celular, você entra no RafaDroid.";
 export const siteLocale = "pt_BR";
 export const siteLanguage = "pt-BR";
 
@@ -18,10 +21,12 @@ export const ogImage = {
   url: `${siteUrl}/opengraph-image`,
   width: 1200,
   height: 630,
-  alt: "Rafael Prado, Desenvolvedor Front-End especializado em React.js, Next.js e TypeScript.",
+  alt: "RafaelOS, portfólio de Rafael Prado, no desktop e no celular com o RafaDroid.",
 };
 
 export const seoKeywords = [
+  "RafaelOS",
+  "RafaDroid",
   "Rafael Prado",
   "Rafael Prado Dev",
   "Rafael Prado Desenvolvedor",

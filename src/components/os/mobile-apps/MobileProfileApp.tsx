@@ -1,4 +1,5 @@
 import { profile, profileSpecialties } from "@/content/profile";
+import { portfolioSource } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
 
 type MobileProfileAppProps = {
@@ -38,6 +39,13 @@ export function MobileProfileApp({
           <button type="button" onClick={onOpenContact}>
             Contato
           </button>
+          <a
+            href={portfolioSource.href}
+            rel="noreferrer noopener"
+            target="_blank"
+          >
+            {portfolioSource.label}
+          </a>
         </div>
       </section>
 

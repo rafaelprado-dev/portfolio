@@ -1,4 +1,5 @@
 import { profile, profileSpecialties } from "@/content/profile";
+import { portfolioSource } from "@/content/projects";
 
 export function HomeApp() {
   return (
@@ -6,7 +7,17 @@ export function HomeApp() {
       className="app-screen home-app"
       aria-labelledby="home-profile-title"
     >
-      <p className="app-kicker">PERFIL CARREGADO</p>
+      <div className="home-app__header">
+        <p className="app-kicker">PERFIL CARREGADO</p>
+        <a
+          className="app-source-link"
+          href={portfolioSource.href}
+          rel="noreferrer noopener"
+          target="_blank"
+        >
+          {portfolioSource.label}
+        </a>
+      </div>
       <h1 className="home-app__name" id="home-profile-title">
         {profile.name}
       </h1>
