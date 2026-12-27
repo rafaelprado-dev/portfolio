@@ -121,9 +121,21 @@
   background: linear-gradient(90deg, #61f2c2, #38f8ad);
 }
 
-.boot-panel__status strong {
-  display: block;
+.boot-panel__actions {
+  display: flex;
+  width: min(82vw, 66rem);
+  max-width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-top: 0.7rem;
+}
+
+.boot-panel__actions button {
+  font-size: 1rem;
+}
+
+.boot-panel__status strong {
   font-size: 1.6rem;
 }
 

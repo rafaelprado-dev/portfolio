@@ -103,7 +103,12 @@ export function BootScreen({ config, onComplete }: BootScreenProps) {
               />
             ))}
           </div>
-          <strong>{progress}% concluído</strong>
+          <div className="boot-panel__actions">
+            <strong>{progress}% concluído</strong>
+            <button type="button" onClick={onComplete}>
+              Pular abertura
+            </button>
+          </div>
         </div>
 
         <BootLog logs={visibleLogs} />

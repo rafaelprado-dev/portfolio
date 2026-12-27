@@ -35,7 +35,28 @@ export const getFilteredProjectEntries = (filterId: ProjectFilterId) => {
     );
 };
 
+export const portfolioSource = {
+  label: "Código no GitHub",
+  href: "https://github.com/rafaelprado-dev/portfolio",
+};
+
 export const projects: Project[] = [
+  {
+    name: "RafaelOS",
+    type: "Portfólio interativo",
+    status: ["Em evolução"],
+    category: "produto-web",
+    featured: true,
+    description:
+      "É o site que você está usando. No computador, meus projetos ficam em janelas. No celular, viram aplicativos do RafaDroid.",
+    stack: ["Next.js", "React", "TypeScript", "Firebase"],
+    highlights: [
+      "Arraste as janelas e os ícones para montar sua área de trabalho.",
+      "Abra o cmd.exe e digite café para fazer uma pausa.",
+      "No celular, procure um projeto pela barra de busca do RafaDroid.",
+    ],
+    links: [portfolioSource],
+  },
   {
     name: "Arcadium / GCDP",
     type: "SaaS gamificado corporativo",

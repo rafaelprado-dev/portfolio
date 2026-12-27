@@ -19,6 +19,35 @@
   line-height: 0.92;
 }
 
+.home-app__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.6rem;
+  padding: 0.2rem 0.5rem;
+  background: #fffbd1;
+  color: #000080;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 2px 2px #000;
+}
+
+.app-source-link:hover,
+.app-source-link:focus-visible {
+  background: #ffff00;
+}
+
 .home-app__name,
 .home-app__role {
   margin: 0.2rem 0 0.8rem;

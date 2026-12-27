@@ -112,9 +112,14 @@ export function RafaDroidBootScreen({ onComplete }: RafaDroidBootScreenProps) {
         >
           <span style={{ width: `${progress}%` }} />
         </div>
-        <strong className="rafadroid-boot-progress-label">
-          {progress}% preparado
-        </strong>
+        <div className="rafadroid-boot-actions">
+          <strong className="rafadroid-boot-progress-label">
+            {progress}% preparado
+          </strong>
+          <button type="button" onClick={onComplete}>
+            Pular abertura
+          </button>
+        </div>
 
         <div className="rafadroid-boot-log" ref={logRef}>
           {visibleLines.map((line) => (
