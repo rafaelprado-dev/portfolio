@@ -1,102 +1,85 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { ogImage, siteName } from "@/lib/seo";
 
-export const alt =
-  "Rafael Prado, Desenvolvedor Front-End React.js, Next.js, TypeScript e Tailwind CSS.";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = ogImage.alt;
+export const size = { width: ogImage.width, height: ogImage.height };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const [font, desktop, phone] = await Promise.all([
+    readFile(join(process.cwd(), "public/fonts/w95fa/w95f.woff")),
+    readFile(join(process.cwd(), "showcase/rafaelos.jpg"), "base64"),
+    readFile(join(process.cwd(), "showcase/rafadroid.jpg"), "base64"),
+  ]);
+
   return new ImageResponse(
     <div
       style={{
+        display: "flex",
         width: "100%",
         height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        background:
-          "radial-gradient(circle at 84% 18%, rgba(97, 242, 194, 0.26), transparent 260px), linear-gradient(135deg, #05010f 0%, #170927 48%, #05010f 100%)",
-        color: "#fffbd1",
-        padding: "72px",
-        fontFamily: "Arial, sans-serif",
+        alignItems: "center",
+        background: "linear-gradient(135deg, #000075, #0647ac)",
+        color: "#fff",
+        fontFamily: "W95FA",
+        paddingLeft: 56,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "16px",
-          color: "#61f2c2",
-          fontSize: "28px",
-          fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <span style={{ fontSize: 32, color: "#61f2c2" }}>C:\PORTFOLIO&gt;</span>
         <span
           style={{
-            width: "22px",
-            height: "22px",
-            background: "#61f2c2",
-            boxShadow: "8px 8px 0 #7c3aed",
+            fontSize: 104,
+            lineHeight: 1,
+            textShadow: "6px 6px #000044",
           }}
-        />
-        rafaelprado.dev
+        >
+          {siteName}
+        </span>
+        <span style={{ fontSize: 38 }}>por Rafael Prado</span>
+        <span
+          style={{
+            marginTop: 36,
+            alignSelf: "flex-start",
+            padding: "9px 20px",
+            background: "#f3efdc",
+            color: "#111",
+            border: "3px solid white",
+            boxShadow: "5px 5px #090922",
+            fontSize: 31,
+          }}
+        >
+          rafaelprado.dev
+        </span>
       </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: "26px" }}>
-        <h1
-          style={{
-            margin: 0,
-            color: "#ffffff",
-            fontSize: "92px",
-            lineHeight: 0.94,
-            letterSpacing: "-0.03em",
-            textShadow: "0 0 28px rgba(255, 255, 255, 0.24)",
-          }}
-        >
-          Rafael Prado
-        </h1>
-        <p
-          style={{
-            margin: 0,
-            maxWidth: "860px",
-            color: "#fffbd1",
-            fontSize: "42px",
-            lineHeight: 1.12,
-          }}
-        >
-          Desenvolvedor Front-End
-        </p>
-        <p
-          style={{
-            margin: 0,
-            color: "#61f2c2",
-            fontSize: "30px",
-            lineHeight: 1.2,
-          }}
-        >
-          React.js • Next.js • TypeScript • Tailwind CSS
-        </p>
-      </div>
-
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          borderTop: "2px solid rgba(255, 255, 255, 0.22)",
-          paddingTop: "24px",
-          color: "#d9ccff",
-          fontSize: "25px",
+          position: "absolute",
+          left: 480,
+          top: 102,
+          width: 640,
+          height: 360,
+          backgroundImage: `url(data:image/jpeg;base64,${desktop})`,
+          backgroundSize: "cover",
+          boxShadow: "0 0 0 7px #f3efdc, 10px 12px 0 6px #000044",
         }}
-      >
-        <span>Interfaces modernas, acessíveis e performáticas</span>
-        <span>Uberlândia, MG</span>
-      </div>
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 48,
+          bottom: 58,
+          width: 156,
+          height: 325,
+          backgroundImage: `url(data:image/jpeg;base64,${phone})`,
+          backgroundSize: "cover",
+          borderRadius: 8,
+          boxShadow: "0 0 0 7px #101018, 0 0 0 9px #cdced2",
+        }}
+      />
     </div>,
-    size,
+    { ...size, fonts: [{ name: "W95FA", data: font }] },
   );
 }

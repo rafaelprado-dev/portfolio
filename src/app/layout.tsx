@@ -7,6 +7,8 @@ import {
   canonicalUrl,
   ogImage,
   seoKeywords,
+  shareDescription,
+  shareTitle,
   siteDescription,
   siteName,
   siteTitle,
@@ -54,8 +56,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
+    title: shareTitle,
+    description: shareDescription,
     url: canonicalUrl,
     type: "website",
     locale: "pt_BR",
@@ -64,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: [ogImage.url],
+    title: shareTitle,
+    description: shareDescription,
+    images: [ogImage],
   },
   icons: {
     icon: "/favicon.svg",
